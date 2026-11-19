@@ -11,8 +11,7 @@ import {
   Save,
   AlertCircle,
 } from "lucide-react";
-
-const API_URL = "http://127.0.0.1:8000";
+import { apiRequest } from "../services/api";
 
 const emptyForm = {
   book_id: "",
@@ -39,13 +38,7 @@ export default function Books() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(`${API_URL}/books/`);
-
-      if (!response.ok) {
-        throw new Error("Unable to retrieve books.");
-      }
-
-      const data = await response.json();
+      const data = await apiRequest("/books/");
 
       if (!Array.isArray(data)) {
         throw new Error("Invalid inventory response.");
@@ -120,31 +113,20 @@ export default function Books() {
         barcode: form.barcode.trim(),
       };
 
-      let url = `${API_URL}/books/`;
       let method = "POST";
+      let endpoint = "/books/";
 
       if (editingBook) {
-        url = `${API_URL}/books/${encodeURIComponent(
-          editingBook.book_id
-        )}`;
+        endpoint = `/books/${encodeURIComponent(editingBook.book_id)}`;
         method = "PUT";
       } else {
         payload.book_id = form.book_id.trim();
       }
 
-      const response = await fetch(url, {
+      const data = await apiRequest(endpoint, {
         method,
-        headers: {
-          "Content-Type": "application/json",
-        },
         body: JSON.stringify(payload),
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || "Unable to save book.");
-      }
 
       setMessage(data.message || "Book saved successfully.");
       closeForm();
@@ -168,16 +150,10 @@ export default function Books() {
       setError("");
       setMessage("");
 
-      const response = await fetch(
-        `${API_URL}/books/${encodeURIComponent(book.book_id)}`,
+      const data = await apiRequest(
+        `/books/${encodeURIComponent(book.book_id)}`,
         { method: "DELETE" }
       );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || "Unable to remove book.");
-      }
 
       setMessage(data.message || "Book removed successfully.");
       await fetchBooks();

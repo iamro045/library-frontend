@@ -5,27 +5,37 @@ import {
   ScanBarcode,
   Users,
   ArrowLeftRight,
-  Library,
+  UserCog,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
 import universityLogo from "../assets/university-emblem.png";
 
-const navigation = [
-  { label: "Dashboard", path: "/", icon: LayoutDashboard },
-  { label: "Books", path: "/books", icon: BookOpen },
-  { label: "Barcode Scanner", path: "/scanner", icon: ScanBarcode },
-  { label: "Members", path: "/members", icon: Users },
-  { label: "Issue / Return", path: "/transactions", icon: ArrowLeftRight },
-];
-
 export default function Sidebar() {
+  const staff = JSON.parse(
+    localStorage.getItem("libraDeskStaff") || "null"
+  );
+
+  const isAdmin = staff?.role === "admin";
+
+  const navigation = [
+    { label: "Dashboard", path: "/", icon: LayoutDashboard },
+    { label: "Books", path: "/books", icon: BookOpen },
+    { label: "Barcode Scanner", path: "/scanner", icon: ScanBarcode },
+    { label: "Members", path: "/members", icon: Users },
+    { label: "Issue / Return", path: "/transactions", icon: ArrowLeftRight },
+
+    ...(isAdmin
+      ? [{ label: "Staff Management", path: "/staff", icon: UserCog }]
+      : []),
+  ];
+
   return (
     <aside className="sidebar">
       <div className="brand">
-<div className="brand-icon university-brand">
-  <img src={universityLogo} alt="University emblem" />
-</div>
+        <div className="brand-icon university-brand">
+          <img src={universityLogo} alt="University emblem" />
+        </div>
 
         <div>
           <small>Kavayitri Bahinabai Chaudhari North</small>
@@ -53,7 +63,7 @@ export default function Sidebar() {
 
       <div className="sidebar-footer">
         Library Management System
-        <br/>
+        <br />
         By : Groott Studio
       </div>
     </aside>

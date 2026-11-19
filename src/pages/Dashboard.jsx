@@ -7,8 +7,7 @@ import {
   Users,
   AlertCircle,
 } from "lucide-react";
-
-const API_URL = "http://127.0.0.1:8000";
+import { apiRequest } from "../services/api";
 
 export default function Dashboard() {
   const [stats, setStats] = useState(null);
@@ -18,13 +17,7 @@ export default function Dashboard() {
   useEffect(() => {
     async function fetchStats() {
       try {
-        const response = await fetch(`${API_URL}/dashboard/stats`);
-
-        if (!response.ok) {
-          throw new Error("Unable to load dashboard statistics.");
-        }
-
-        const data = await response.json();
+        const data = await apiRequest("/dashboard/stats");
         setStats(data);
       } catch (err) {
         console.error("Dashboard error:", err);
