@@ -124,12 +124,12 @@ export default function IssueReturn() {
             <thead>
               <tr>
                 <th>Book</th><th>Member</th><th>Member ID</th><th>Barcode</th>
-                <th>Issued</th><th>Due Date</th><th>Returned</th><th>Status</th>
+                <th>Issued</th><th>Due Date</th><th>Returned</th><th>Fine (₹)</th><th>Fine Status</th><th>Status</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan="8">Loading transactions...</td></tr>
+                <tr><td colSpan="10">Loading transactions...</td></tr>
               ) : transactions.length === 0 ? (
                 <tr><td colSpan="8">No transactions found.</td></tr>
               ) : transactions.map((item) => (
@@ -141,6 +141,8 @@ export default function IssueReturn() {
                   <td>{item.issued_at ? new Date(item.issued_at).toLocaleDateString() : "—"}</td>
                   <td>{item.due_at ? new Date(item.due_at).toLocaleDateString() : "—"}</td>
                   <td>{item.returned_at ? new Date(item.returned_at).toLocaleDateString() : "—"}</td>
+                  <td>{Number(item.fine_amount || 0).toFixed(2)}</td>
+                  <td>{item.fine_status || "—"}</td>
                   <td><span className={`status-badge ${item.status === "issued" ? "issued" : "available"}`}>{item.status}</span></td>
                 </tr>
               ))}
