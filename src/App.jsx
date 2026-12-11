@@ -1,4 +1,6 @@
 
+import { useEffect, useState } from "react";
+
 import {
   HashRouter,
   Navigate,
@@ -16,30 +18,15 @@ import IssueReturn from "./pages/IssueReturn";
 import Login from "./pages/Login";
 import Staff from "./pages/Staff";
 
+import {
+  getToken,
+  getStaff,
+  subscribeToAuthChanges,
+} from "./services/api";
+
 import "./App.css";
 
-
-function getStaffSession() {
-  const token = localStorage.getItem("libraDeskToken");
-  const staffData = localStorage.getItem("libraDeskStaff");
-
-  if (!token || !staffData) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(staffData);
-  } catch {
-    localStorage.removeItem("libraDeskToken");
-    localStorage.removeItem("libraDeskStaff");
-    return null;
-  }
-}
-
-
-function ProtectedRoute() {
-  const staff = getStaffSession();
-
+function ProtectedRoute({ staff }) {
   if (!staff) {
     return <Navigate to="/login" replace />;
   }
@@ -47,10 +34,7 @@ function ProtectedRoute() {
   return <Outlet />;
 }
 
-
-function PublicRoute() {
-  const staff = getStaffSession();
-
+function PublicRoute({ staff }) {
   if (staff) {
     return <Navigate to="/" replace />;
   }
@@ -58,15 +42,39 @@ function PublicRoute() {
   return <Login />;
 }
 
-
 export default function App() {
+  const [staff, setStaff] = useState(() => {
+    return getToken() ? getStaff() : null;
+  });
+
+  useEffect(() => {
+    const syncAuthentication = () => {
+      const token = getToken();
+      const currentStaff = token ? getStaff() : null;
+
+      setStaff(currentStaff);
+    };
+
+    const unsubscribe = subscribeToAuthChanges(syncAuthentication);
+
+    // Recheck authentication when the window becomes active
+    window.addEventListener("focus", syncAuthentication);
+
+    return () => {
+      unsubscribe();
+      window.removeEventListener("focus", syncAuthentication);
+    };
+  }, []);
+
   return (
     <HashRouter>
       <Routes>
+        <Route
+          path="/login"
+          element={<PublicRoute staff={staff} />}
+        />
 
-        <Route path="/login" element={<PublicRoute />} />
-
-        <Route element={<ProtectedRoute />}>
+        <Route element={<ProtectedRoute staff={staff} />}>
           <Route element={<Layout />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/books" element={<Books />} />
@@ -77,9 +85,12 @@ export default function App() {
           </Route>
         </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
       </Routes>
     </HashRouter>
   );
 }
+ 

@@ -1,8 +1,14 @@
 
 import { useRef, useState } from "react";
-import { ScanBarcode, Search, BookOpen, MapPin, CheckCircle2, AlertCircle } from "lucide-react";
-
-const API_URL = "http://127.0.0.1:8000";
+import {
+  ScanBarcode,
+  Search,
+  BookOpen,
+  MapPin,
+  CheckCircle2,
+  AlertCircle,
+} from "lucide-react";
+import { apiRequest } from "../services/api";
 
 export default function BarcodeScanner() {
   const inputRef = useRef(null);
@@ -30,28 +36,26 @@ export default function BarcodeScanner() {
     setMessage("");
 
     try {
-      const response = await fetch(
-        `${API_URL}/books/barcode/${encodeURIComponent(code)}`
+      const data = await apiRequest(
+        `/books/barcode/${encodeURIComponent(code)}`
       );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || "Book not found.");
-      }
 
       setBook(data);
       setMessage("Book found successfully.");
       setMessageType("success");
 
-      setHistory((previous) => [
-        {
-          barcode: data.barcode,
-          title: data.title,
-          time: new Date().toLocaleTimeString(),
-        },
-        ...previous.filter((item) => item.barcode !== data.barcode),
-      ].slice(0, 5));
+      setHistory((previous) =>
+        [
+          {
+            barcode: data.barcode,
+            title: data.title,
+            time: new Date().toLocaleTimeString(),
+          },
+          ...previous.filter(
+            (item) => item.barcode !== data.barcode
+          ),
+        ].slice(0, 5)
+      );
 
       setBarcode("");
     } catch (error) {
@@ -82,6 +86,7 @@ export default function BarcodeScanner() {
             onChange={(e) => setBarcode(e.target.value)}
             placeholder="Scan or enter book barcode..."
             autoFocus
+            disabled={loading}
           />
 
           <button type="submit" disabled={loading}>
@@ -172,9 +177,7 @@ export default function BarcodeScanner() {
         </div>
 
         {history.length === 0 ? (
-          <p className="empty-activity">
-            No books scanned yet.
-          </p>
+          <p className="empty-activity">No books scanned yet.</p>
         ) : (
           history.map((item, index) => (
             <div className="history-row" key={`${item.barcode}-${index}`}>

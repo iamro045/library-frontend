@@ -15,11 +15,14 @@ export default function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
+    if (loading) return;
+
     setError("");
     setLoading(true);
 
     try {
       await authAPI.login(username.trim(), password);
+      setPassword("");
       navigate("/", { replace: true });
     } catch (err) {
       setError(err.message || "Login failed");
@@ -47,8 +50,9 @@ export default function Login() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Enter your username"
-              required
               autoComplete="username"
+              required
+              disabled={loading}
             />
           </div>
         </div>
@@ -62,8 +66,9 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              required
               autoComplete="current-password"
+              required
+              disabled={loading}
             />
           </div>
         </div>
@@ -73,7 +78,10 @@ export default function Login() {
         <button
           type="submit"
           disabled={loading}
-          style={styles.button}
+          style={{
+            ...styles.button,
+            opacity: loading ? 0.7 : 1,
+          }}
         >
           {loading ? "Signing in..." : "Sign In"}
         </button>

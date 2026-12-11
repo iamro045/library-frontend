@@ -6,15 +6,16 @@ import {
   Users,
   ArrowLeftRight,
   UserCog,
+  LogOut,
 } from "lucide-react";
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import universityLogo from "../assets/university-emblem.png";
+import { authAPI, getStaff } from "../services/api";
 
 export default function Sidebar() {
-  const staff = JSON.parse(
-    localStorage.getItem("libraDeskStaff") || "null"
-  );
+  const navigate = useNavigate();
+  const staff = getStaff();
 
   const isAdmin = staff?.role === "admin";
 
@@ -24,11 +25,15 @@ export default function Sidebar() {
     { label: "Barcode Scanner", path: "/scanner", icon: ScanBarcode },
     { label: "Members", path: "/members", icon: Users },
     { label: "Issue / Return", path: "/transactions", icon: ArrowLeftRight },
-
     ...(isAdmin
       ? [{ label: "Staff Management", path: "/staff", icon: UserCog }]
       : []),
   ];
+
+  const handleLogout = () => {
+    authAPI.logout();
+    navigate("/login", { replace: true });
+  };
 
   return (
     <aside className="sidebar">
@@ -63,9 +68,17 @@ export default function Sidebar() {
 
       <div className="sidebar-footer">
         Library Management System
-        <br />
-        By : Groott Studio
+        <br />  
       </div>
+
+      <button
+        type="button"
+        className="logout-button"
+        onClick={handleLogout}
+      >
+        <LogOut size={18} />
+        <span>Logout</span>
+      </button>
     </aside>
   );
 }
