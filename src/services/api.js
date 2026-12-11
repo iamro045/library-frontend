@@ -81,6 +81,7 @@ export const staffAPI = {
 };
 
 export const memberAPI = {
+  payFine: (transactionId, paymentMethod) => apiRequest("/transactions/" + encodeURIComponent(transactionId) + "/pay-fine", { method: "POST", body: JSON.stringify({ payment_method: paymentMethod }) }),
   getAll: ({ q = "", status = "" } = {}) => {
     const params = new URLSearchParams();
     if (q.trim()) params.set("q", q.trim());
