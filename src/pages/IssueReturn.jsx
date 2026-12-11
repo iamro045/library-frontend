@@ -14,6 +14,7 @@ export default function IssueReturn() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("cash");
 
   async function loadTransactions() {
     setLoading(true);
@@ -32,6 +33,17 @@ export default function IssueReturn() {
     const timer = setTimeout(loadTransactions, 250);
     return () => clearTimeout(timer);
   }, [search, status]);
+
+  async function handleFinePayment(item) {
+    if (!window.confirm("Record full fine payment of ₹" + Number(item.fine_amount || 0).toFixed(2) + "?")) return;
+    setSaving(true); setError(""); setMessage("");
+    try {
+      const result = await transactionAPI.payFine(item.transaction_id, paymentMethod);
+      setMessage(result.message || "Fine payment recorded.");
+      await loadTransactions();
+    } catch (err) { setError(err.message || "Unable to record fine payment"); }
+    finally { setSaving(false); }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -116,6 +128,11 @@ export default function IssueReturn() {
             <option value="returned">Returned</option>
             <option value="">All transactions</option>
           </select>
+          <label className="payment-method-control">Payment:
+            <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
+              <option value="cash">Cash</option><option value="upi">UPI</option><option value="card">Card</option>
+            </select>
+          </label>
           <span className="books-count">{loading ? "Loading..." : `${transactions.length} records`}</span>
         </div>
 
@@ -124,14 +141,14 @@ export default function IssueReturn() {
             <thead>
               <tr>
                 <th>Book</th><th>Member</th><th>Member ID</th><th>Barcode</th>
-                <th>Issued</th><th>Due Date</th><th>Returned</th><th>Fine (₹)</th><th>Fine Status</th><th>Status</th>
+                <th>Issued</th><th>Due Date</th><th>Returned</th><th>Fine (₹)</th><th>Fine Status</th><th>Status</th><th>Payment</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan="10">Loading transactions...</td></tr>
+                <tr><td colSpan="11">Loading transactions...</td></tr>
               ) : transactions.length === 0 ? (
-                <tr><td colSpan="8">No transactions found.</td></tr>
+                <tr><td colSpan="11">No transactions found.</td></tr>
               ) : transactions.map((item) => (
                 <tr key={item.transaction_id}>
                   <td>{item.book_title || "—"}</td>
@@ -144,6 +161,7 @@ export default function IssueReturn() {
                   <td>{Number(item.fine_amount || 0).toFixed(2)}</td>
                   <td>{item.fine_status || "—"}</td>
                   <td><span className={`status-badge ${item.status === "issued" ? "issued" : "available"}`}>{item.status}</span></td>
+                  <td>{item.fine_status === "pending" && Number(item.fine_amount) > 0 ? <button className="primary-button" type="button" disabled={saving} onClick={() => handleFinePayment(item)}>Collect ₹{Number(item.fine_amount).toFixed(2)}</button> : item.fine_status === "paid" ? "Paid (" + (item.fine_payment_method || "—") + ")" : "—"}</td>
                 </tr>
               ))}
             </tbody>
