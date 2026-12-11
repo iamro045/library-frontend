@@ -98,6 +98,24 @@ export const memberAPI = {
   ),
 };
 
+export const transactionAPI = {
+  issue: (payload) => apiRequest("/transactions/issue", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  }),
+  returnBook: (barcode) => apiRequest("/transactions/return", {
+    method: "POST",
+    body: JSON.stringify({ barcode }),
+  }),
+  getAll: ({ q = "", status = "" } = {}) => {
+    const params = new URLSearchParams();
+    if (q.trim()) params.set("q", q.trim());
+    if (status) params.set("status", status);
+    const query = params.toString();
+    return apiRequest(`/transactions/${query ? `?${query}` : ""}`);
+  },
+};
+
 export const authAPI = {
   login: async (username, password) => {
     const formData = new URLSearchParams();
