@@ -17,6 +17,7 @@ import Members from "./pages/Members";
 import IssueReturn from "./pages/IssueReturn";
 import Login from "./pages/Login";
 import Staff from "./pages/Staff";
+import Reports from "./pages/Reports";
 
 import {
   getToken,
@@ -82,6 +83,7 @@ export default function App() {
             <Route path="/members" element={<Members />} />
             <Route path="/transactions" element={<IssueReturn />} />
             <Route path="/staff" element={<Staff />} />
+            <Route path="/reports" element={<Reports />} />
           </Route>
         </Route>
 
