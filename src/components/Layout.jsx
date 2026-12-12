@@ -8,6 +8,7 @@ const pageTitles = {
   "/scanner": "Barcode Scanner",
   "/members": "Members",
   "/transactions": "Issue / Return",
+  "/reports": "Reports",
 };
 
 export default function Layout() {
