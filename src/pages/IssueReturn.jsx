@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { RefreshCw, Search, BookUp, BookDown, AlertCircle } from "lucide-react";
 import { transactionAPI } from "../services/api";
 
 export default function IssueReturn() {
-  const [mode, setMode] = useState("issue");
+  const location = useLocation();
+  const [mode, setMode] = useState(location.state?.mode || "issue");
   const [memberId, setMemberId] = useState("");
-  const [barcode, setBarcode] = useState("");
+  const [barcode, setBarcode] = useState(location.state?.barcode || "");
   const [loanDays, setLoanDays] = useState(14);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("issued");
