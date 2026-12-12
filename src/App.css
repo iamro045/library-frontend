@@ -1688,3 +1688,72 @@ h1 { margin: 2px 0 0; font-size: 34px; line-height: 1.1; color: var(--ink); }
     flex: 1;
   }
 }
+
+
+/* =========================================================
+   MEMBER MANAGEMENT — KEEP ACTIONS VISIBLE
+========================================================= */
+.members-page {
+  width: 100%;
+  min-width: 0;
+}
+
+.members-page .panel {
+  overflow: visible;
+}
+
+.members-page .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+}
+
+.members-page .table-wrap table {
+  width: 100%;
+  min-width: 900px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.members-page .table-wrap th:nth-child(1),
+.members-page .table-wrap td:nth-child(1) { width: 14%; }
+
+.members-page .table-wrap th:nth-child(2),
+.members-page .table-wrap td:nth-child(2) { width: 20%; }
+
+.members-page .table-wrap th:nth-child(3),
+.members-page .table-wrap td:nth-child(3) { width: 15%; }
+
+.members-page .table-wrap th:nth-child(4),
+.members-page .table-wrap td:nth-child(4) { width: 21%; }
+
+.members-page .table-wrap th:nth-child(5),
+.members-page .table-wrap td:nth-child(5) { width: 13%; }
+
+.members-page .table-wrap th:nth-child(6),
+.members-page .table-wrap td:nth-child(6) { width: 17%; }
+
+.members-page .table-wrap th,
+.members-page .table-wrap td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.members-page .book-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.members-page .icon-button {
+  width: 36px;
+  height: 36px;
+}
+
+.members-page .status-badge.inactive {
+  color: var(--red);
+  background: var(--red-tint);
+}
