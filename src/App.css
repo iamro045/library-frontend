@@ -1920,3 +1920,22 @@ input:focus,select:focus,textarea:focus { outline:none; border-color:var(--maroo
  .login-content { flex:1; grid-template-columns:1fr; }
  .login-brand-panel { display:none; }
 }
+
+
+/* Correct login composition: university identity belongs in left panel */
+.login-screen { display:grid; grid-template-columns:minmax(0,1fr) minmax(420px,.82fr); flex-direction:initial; }
+.login-content { display:contents; }
+.login-brand-panel { min-height:100vh; padding:clamp(28px,4vw,62px); }
+.login-university-header { display:none; }
+.login-university-logo { display:block; width:min(100%,620px); max-height:116px; object-fit:contain; object-position:left center; margin:0 0 clamp(32px,5vh,58px); background:#fff; border-radius:8px; padding:8px 12px; }
+.login-brand-mark { margin-bottom:26px; }
+@media (max-width:760px) {
+ .login-screen { grid-template-columns:1fr; }
+ .login-brand-panel { display:flex; min-height:auto; padding:26px 24px; }
+ .login-university-logo { width:100%; max-height:88px; margin-bottom:24px; }
+ .login-brand-mark { display:none; }
+ .login-brand-panel h1 { font-size:38px; }
+ .login-brand-panel > p { font-size:14px; }
+ .login-feature { margin-top:18px; }
+ .login-form-panel { min-height:auto; padding:32px 24px; }
+}
