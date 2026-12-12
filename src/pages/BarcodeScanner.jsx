@@ -1,5 +1,6 @@
 
 import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   ScanBarcode,
   Search,
@@ -11,6 +12,7 @@ import {
 import { apiRequest } from "../services/api";
 
 export default function BarcodeScanner() {
+  const navigate = useNavigate();
   const inputRef = useRef(null);
 
   const [barcode, setBarcode] = useState("");
@@ -117,6 +119,8 @@ export default function BarcodeScanner() {
             <BookOpen size={28} />
           </div>
 
+          {book.copy_id && book.status === "available" && <button className="primary-button" onClick={() => navigate("/transactions", { state: { barcode: book.barcode, mode: "issue" } })}>Issue this copy</button>}
+          {book.copy_id && book.status === "issued" && <button className="primary-button" onClick={() => navigate("/transactions", { state: { barcode: book.barcode, mode: "return" } })}>Return this copy</button>}
           <div className="book-details-grid">
             <div>
               <span>Book Title</span>
