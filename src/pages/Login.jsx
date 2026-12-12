@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Library, Lock, User, ArrowRight, ShieldCheck } from "lucide-react";
 import { authAPI } from "../services/api";
+import universityHeader from "../assets/university-header.jpg";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ export default function Login() {
   return (
     <main className="login-screen">
       <header className="login-university-header">
-        <img src="/university-banner.webp" alt="Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon" />
+        <img src={universityHeader} alt="Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon" />
       </header>
       <div className="login-content">
       <section className="login-brand-panel">
