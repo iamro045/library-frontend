@@ -6,6 +6,7 @@ import {
   Users,
   ArrowLeftRight,
   UserCog,
+  FileBarChart,
   LogOut,
 } from "lucide-react";
 
@@ -25,6 +26,7 @@ export default function Sidebar() {
     { label: "Barcode Scanner", path: "/scanner", icon: ScanBarcode },
     { label: "Members", path: "/members", icon: Users },
     { label: "Issue / Return", path: "/transactions", icon: ArrowLeftRight },
+    { label: "Reports", path: "/reports", icon: FileBarChart },
     ...(isAdmin
       ? [{ label: "Staff Management", path: "/staff", icon: UserCog }]
       : []),
