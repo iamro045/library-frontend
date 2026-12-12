@@ -81,7 +81,6 @@ export const staffAPI = {
 };
 
 export const memberAPI = {
-  payFine: (transactionId, paymentMethod) => apiRequest("/transactions/" + encodeURIComponent(transactionId) + "/pay-fine", { method: "POST", body: JSON.stringify({ payment_method: paymentMethod }) }),
   getAll: ({ q = "", status = "" } = {}) => {
     const params = new URLSearchParams();
     if (q.trim()) params.set("q", q.trim());
@@ -100,6 +99,7 @@ export const memberAPI = {
 };
 
 export const transactionAPI = {
+  payFine: (transactionId, paymentMethod) => apiRequest("/transactions/" + encodeURIComponent(transactionId) + "/pay-fine", { method: "POST", body: JSON.stringify({ payment_method: paymentMethod }) }),
   issue: (payload) => apiRequest("/transactions/issue", {
     method: "POST",
     body: JSON.stringify(payload),
@@ -138,4 +138,9 @@ export const authAPI = {
     return data.staff;
   },
   logout: () => clearSession(),
+};
+
+export const dashboardAPI = {
+  getStats: () => apiRequest("/dashboard/stats"),
+  getRecentActivity: () => apiRequest("/dashboard/recent-activity"),
 };
