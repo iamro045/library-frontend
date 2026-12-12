@@ -1906,3 +1906,17 @@ input:focus,select:focus,textarea:focus { outline:none; border-color:var(--maroo
 .login-footnote { margin-top:24px; color:var(--ink-faint); text-align:center; font-size:12px; }
 .login-mobile-mark { display:none; }
 @media (max-width:760px) { .login-screen { grid-template-columns:1fr; } .login-brand-panel { display:none; } .login-form-panel { min-height:100vh; padding:25px; } .login-mobile-mark { display:grid; margin-bottom:26px; } }
+
+
+/* University identity header on login */
+.login-screen { display:flex; flex-direction:column; min-height:100vh; background:#fbfaff; }
+.login-university-header { display:flex; align-items:center; justify-content:center; width:100%; padding:10px clamp(12px,2.5vw,34px); background:#fff; border-bottom:1px solid #e9e5ed; }
+.login-university-header img { display:block; width:100%; max-width:1800px; height:auto; max-height:150px; object-fit:contain; }
+.login-content { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(420px,.82fr); }
+.login-brand-panel { min-height:590px; }
+@media (max-width:760px) {
+ .login-university-header { padding:8px 10px; }
+ .login-university-header img { max-height:100px; }
+ .login-content { flex:1; grid-template-columns:1fr; }
+ .login-brand-panel { display:none; }
+}
