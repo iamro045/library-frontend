@@ -1556,3 +1556,135 @@ h1 { margin: 2px 0 0; font-size: 34px; line-height: 1.1; color: var(--ink); }
 .logout-button:hover {
   background: #fff0f0;
 }
+
+
+/* =========================================================
+   ISSUE / RETURN — TRANSACTION WORKSPACE
+========================================================= */
+
+.transaction-form {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+  padding: 22px;
+  margin: 0 0 20px;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+}
+
+.transaction-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.transaction-form .form-group label,
+.payment-method-control {
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.transaction-form input,
+.books-toolbar select,
+.payment-method-control select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-s);
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.transaction-form input:focus,
+.books-toolbar select:focus,
+.payment-method-control select:focus {
+  border-color: var(--maroon);
+  box-shadow: var(--focus);
+}
+
+.transaction-form > .primary-button {
+  min-height: 44px;
+  padding-inline: 22px;
+}
+
+.books-toolbar .staff-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.books-toolbar .payment-method-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.books-toolbar .payment-method-control select {
+  width: auto;
+  min-width: 105px;
+}
+
+.books-page .table-wrap:has(th:nth-child(11)) table {
+  min-width: 1450px;
+}
+
+.books-page .table-wrap:has(th:nth-child(11)) th,
+.books-page .table-wrap:has(th:nth-child(11)) td {
+  padding: 13px 10px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.books-page .table-wrap:has(th:nth-child(11)) td:first-child,
+.books-page .table-wrap:has(th:nth-child(11)) th:first-child {
+  min-width: 190px;
+  white-space: normal;
+}
+
+.books-page .table-wrap:has(th:nth-child(11)) td:last-child {
+  min-width: 150px;
+}
+
+@media (max-width: 900px) {
+  .transaction-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .transaction-form > .primary-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .books-toolbar .payment-method-control {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .transaction-form {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .transaction-form > .primary-button {
+    grid-column: auto;
+  }
+
+  .books-toolbar .staff-actions {
+    width: 100%;
+  }
+
+  .books-toolbar .staff-actions button {
+    flex: 1;
+  }
+}
