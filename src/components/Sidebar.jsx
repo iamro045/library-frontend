@@ -1,4 +1,3 @@
-
 import {
   BookOpen,
   LayoutDashboard,
@@ -69,8 +68,8 @@ export default function Sidebar() {
       </nav>
 
       <div className="sidebar-footer">
-        Library Management System
-        <br />  
+        <div>Library Management System</div>
+        <small className="sidebar-credit">By : Groott Studios</small>
       </div>
 
       <button
