@@ -28,6 +28,10 @@ export default function Login() {
 
   return (
     <main className="login-screen">
+      <header className="login-university-header">
+        <img src="/university-banner.webp" alt="Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon" />
+      </header>
+      <div className="login-content">
       <section className="login-brand-panel">
         <div className="login-brand-mark"><Library size={34} /></div>
         <span className="login-kicker">LIBRARY OPERATIONS</span>
@@ -56,6 +60,7 @@ export default function Login() {
           <p className="login-footnote">Authorized library staff only</p>
         </form>
       </section>
+      </div>
     </main>
   );
 }
