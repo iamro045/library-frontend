@@ -98,6 +98,18 @@ export const memberAPI = {
   ),
 };
 
+export const studentAPI = {
+  getById: (studentId) =>
+    apiRequest(`/students/${encodeURIComponent(studentId.trim().toUpperCase())}`),
+  getAll: ({ q = "", status = "" } = {}) => {
+    const params = new URLSearchParams();
+    if (q.trim()) params.set("q", q.trim());
+    if (status) params.set("status", status);
+    const query = params.toString();
+    return apiRequest(`/students/${query ? `?${query}` : ""}`);
+  },
+};
+
 export const transactionAPI = {
   payFine: (transactionId, paymentMethod) => apiRequest("/transactions/" + encodeURIComponent(transactionId) + "/pay-fine", { method: "POST", body: JSON.stringify({ payment_method: paymentMethod }) }),
   issue: (payload) => apiRequest("/transactions/issue", {
